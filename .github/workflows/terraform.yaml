@@ -3,7 +3,7 @@ name: "Nasz Terraform w GHA"
 on:
   workflow_dispatch:
 
- jobs:
+jobs:
   tf-validate:
     runs-on: ubuntu-latest
     steps:
@@ -12,6 +12,7 @@ on:
       - uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: 1.17
+
       - name: Configure hcl backend-config file
         run: |
           cat << EOF > ./backend-config.hcl
@@ -24,7 +25,8 @@ on:
 
       - name: Terraform validate
         id: validate
-        run: terraform validate  
+        run: terraform validate
+
   tf-plan:
     runs-on: ubuntu-latest
     steps:
