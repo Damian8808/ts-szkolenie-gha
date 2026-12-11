@@ -1,0 +1,33 @@
+name: "Nasz Terraform w GHA"
+
+on:
+  workflow_dispatch:
+
+ jobs:
+  tf-validate:
+    run-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17
+      - name: Configure hcl backend-config file
+        run: |
+          cat << EOF > ./backend-config.hcl
+          ${{ secrets.BACKEND_HCL_BASE64 }}
+          EOF
+
+      - name: Terraform init
+        id: init
+        run: terraform init -backend-config=backend-config.hcl
+
+      - name: Terraform validate
+        id: validate
+        run: terraform validate  
+  tf-plan:
+    run-on: ubuntu-latest
+    steps:
+      - name: "echo"
+        run: |
+          echo "test"
